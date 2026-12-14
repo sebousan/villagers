@@ -214,6 +214,42 @@ content:
 - description: All config
   items:
   - fields:
+    - label: Text
+      name: text
+      options:
+        media: false
+        preserve:
+        - hugo-shortcodes
+      required: false
+      type: rich-text
+    - default: light
+      label: State
+      name: state
+      options:
+        values:
+        - label: Danger
+          value: danger
+        - label: Dark
+          value: dark
+        - label: Info
+          value: info
+        - label: Light
+          value: light
+        - label: Primary
+          value: primary
+        - label: Secondary
+          value: secondary
+        - label: Success
+          value: success
+        - label: Warning
+          value: warning
+      required: true
+      type: select
+    label: Header – Information banner at the top of the site
+    name: banner
+    path: data/banner.yml
+    type: file
+  - fields:
     - label: Title
       name: title
       required: false
@@ -260,6 +296,1113 @@ content:
     path: data/footer.yml
     type: file
   - fields:
+    - label: Text
+      name: text
+      options:
+        media: false
+        preserve:
+        - hugo-shortcodes
+      required: false
+      type: rich-text
+    label: Footer – Credits at the bottom of the site
+    name: credit
+    path: data/credit.yml
+    type: file
+  - fields:
+    - description: Registered name, only if it differs from the site title.
+      label: Legal name
+      name: legal_name
+      required: false
+      type: string
+    - description: Other names the organization goes by — a shorter one, an acronym, a former one. Search engines may show one of them instead of the site title.
+      fields:
+      - label: Name
+        name: name
+        required: false
+        type: string
+      label: Alternate names
+      list:
+        collapsible:
+          collapsed: true
+      name: alternate_name
+      required: false
+      type: object
+    - description: A year (1924) or a full date (1924-03-01).
+      label: Founding date
+      name: date_founded
+      pattern:
+        message: A year (1924) or a date (1924-03-01).
+        regex: ^[0-9]{4}(-[0-9]{2}){0,2}$
+      required: false
+      type: string
+    - description: 'Its headcount, published in the structured data: a number (200) or a range (150-250).'
+      label: Number of employees
+      name: number_of_employees
+      pattern:
+        message: A number (200) or a range (150-250).
+        regex: ^[1-9][0-9]*(-[1-9][0-9]*)?$
+      required: false
+      type: string
+    - description: The languages it works in, published in the structured data. Left empty, the languages of the site.
+      label: Languages
+      name: languages
+      options:
+        multiple: true
+        values:
+        - label: Abkhazian
+          value: ab
+        - label: Afar
+          value: aa
+        - label: Afrikaans
+          value: af
+        - label: Akan
+          value: ak
+        - label: Albanian
+          value: sq
+        - label: Amharic
+          value: am
+        - label: Arabic
+          value: ar
+        - label: Aragonese
+          value: an
+        - label: Armenian
+          value: hy
+        - label: Assamese
+          value: as
+        - label: Avaric
+          value: av
+        - label: Avestan
+          value: ae
+        - label: Aymara
+          value: ay
+        - label: Azerbaijani
+          value: az
+        - label: Bambara
+          value: bm
+        - label: Bangla
+          value: bn
+        - label: Bashkir
+          value: ba
+        - label: Basque
+          value: eu
+        - label: Belarusian
+          value: be
+        - label: Bislama
+          value: bi
+        - label: Bosnian
+          value: bs
+        - label: Breton
+          value: br
+        - label: Bulgarian
+          value: bg
+        - label: Burmese
+          value: my
+        - label: Catalan
+          value: ca
+        - label: Chamorro
+          value: ch
+        - label: Chechen
+          value: ce
+        - label: Chinese
+          value: zh
+        - label: Church Slavic
+          value: cu
+        - label: Chuvash
+          value: cv
+        - label: Cornish
+          value: kw
+        - label: Corsican
+          value: co
+        - label: Cree
+          value: cr
+        - label: Croatian
+          value: hr
+        - label: Czech
+          value: cs
+        - label: Danish
+          value: da
+        - label: Divehi
+          value: dv
+        - label: Dutch
+          value: nl
+        - label: Dzongkha
+          value: dz
+        - label: English
+          value: en
+        - label: Esperanto
+          value: eo
+        - label: Estonian
+          value: et
+        - label: Ewe
+          value: ee
+        - label: Faroese
+          value: fo
+        - label: Fijian
+          value: fj
+        - label: Finnish
+          value: fi
+        - label: French
+          value: fr
+        - label: Fula
+          value: ff
+        - label: Galician
+          value: gl
+        - label: Ganda
+          value: lg
+        - label: Georgian
+          value: ka
+        - label: German
+          value: de
+        - label: Greek
+          value: el
+        - label: Guarani
+          value: gn
+        - label: Gujarati
+          value: gu
+        - label: Haitian Creole
+          value: ht
+        - label: Hausa
+          value: ha
+        - label: Hebrew
+          value: he
+        - label: Herero
+          value: hz
+        - label: Hindi
+          value: hi
+        - label: Hiri Motu
+          value: ho
+        - label: Hungarian
+          value: hu
+        - label: Icelandic
+          value: is
+        - label: Ido
+          value: io
+        - label: Igbo
+          value: ig
+        - label: Indonesian
+          value: id
+        - label: Interlingua
+          value: ia
+        - label: Interlingue
+          value: ie
+        - label: Inuktitut
+          value: iu
+        - label: Inupiaq
+          value: ik
+        - label: Irish
+          value: ga
+        - label: Italian
+          value: it
+        - label: Japanese
+          value: ja
+        - label: Javanese
+          value: jv
+        - label: Kalaallisut
+          value: kl
+        - label: Kannada
+          value: kn
+        - label: Kanuri
+          value: kr
+        - label: Kashmiri
+          value: ks
+        - label: Kazakh
+          value: kk
+        - label: Khmer
+          value: km
+        - label: Kikuyu
+          value: ki
+        - label: Kinyarwanda
+          value: rw
+        - label: Komi
+          value: kv
+        - label: Kongo
+          value: kg
+        - label: Korean
+          value: ko
+        - label: Kuanyama
+          value: kj
+        - label: Kurdish
+          value: ku
+        - label: Kyrgyz
+          value: ky
+        - label: Lao
+          value: lo
+        - label: Latin
+          value: la
+        - label: Latvian
+          value: lv
+        - label: Limburgish
+          value: li
+        - label: Lingala
+          value: ln
+        - label: Lithuanian
+          value: lt
+        - label: Luba-Katanga
+          value: lu
+        - label: Luxembourgish
+          value: lb
+        - label: Macedonian
+          value: mk
+        - label: Malagasy
+          value: mg
+        - label: Malay
+          value: ms
+        - label: Malayalam
+          value: ml
+        - label: Maltese
+          value: mt
+        - label: Manx
+          value: gv
+        - label: Māori
+          value: mi
+        - label: Marathi
+          value: mr
+        - label: Marshallese
+          value: mh
+        - label: Mongolian
+          value: mn
+        - label: Nauru
+          value: na
+        - label: Navajo
+          value: nv
+        - label: Ndonga
+          value: ng
+        - label: Nepali
+          value: ne
+        - label: North Ndebele
+          value: nd
+        - label: Northern Sami
+          value: se
+        - label: Norwegian
+          value: 'no'
+        - label: Norwegian Bokmål
+          value: nb
+        - label: Norwegian Nynorsk
+          value: nn
+        - label: Nyanja
+          value: ny
+        - label: Occitan
+          value: oc
+        - label: Odia
+          value: or
+        - label: Ojibwa
+          value: oj
+        - label: Oromo
+          value: om
+        - label: Ossetic
+          value: os
+        - label: Pali
+          value: pi
+        - label: Pashto
+          value: ps
+        - label: Persian
+          value: fa
+        - label: Polish
+          value: pl
+        - label: Portuguese
+          value: pt
+        - label: Punjabi
+          value: pa
+        - label: Quechua
+          value: qu
+        - label: Romanian
+          value: ro
+        - label: Romansh
+          value: rm
+        - label: Rundi
+          value: rn
+        - label: Russian
+          value: ru
+        - label: Samoan
+          value: sm
+        - label: Sango
+          value: sg
+        - label: Sanskrit
+          value: sa
+        - label: Sardinian
+          value: sc
+        - label: Scottish Gaelic
+          value: gd
+        - label: Serbian
+          value: sr
+        - label: Shona
+          value: sn
+        - label: Sichuan Yi
+          value: ii
+        - label: Sindhi
+          value: sd
+        - label: Sinhala
+          value: si
+        - label: Slovak
+          value: sk
+        - label: Slovenian
+          value: sl
+        - label: Somali
+          value: so
+        - label: South Ndebele
+          value: nr
+        - label: Southern Sotho
+          value: st
+        - label: Spanish
+          value: es
+        - label: Sundanese
+          value: su
+        - label: Swahili
+          value: sw
+        - label: Swati
+          value: ss
+        - label: Swedish
+          value: sv
+        - label: Tagalog
+          value: tl
+        - label: Tahitian
+          value: ty
+        - label: Tajik
+          value: tg
+        - label: Tamil
+          value: ta
+        - label: Tatar
+          value: tt
+        - label: Telugu
+          value: te
+        - label: Thai
+          value: th
+        - label: Tibetan
+          value: bo
+        - label: Tigrinya
+          value: ti
+        - label: Tongan
+          value: to
+        - label: Tsonga
+          value: ts
+        - label: Tswana
+          value: tn
+        - label: Turkish
+          value: tr
+        - label: Turkmen
+          value: tk
+        - label: Twi
+          value: tw
+        - label: Ukrainian
+          value: uk
+        - label: Urdu
+          value: ur
+        - label: Uyghur
+          value: ug
+        - label: Uzbek
+          value: uz
+        - label: Venda
+          value: ve
+        - label: Vietnamese
+          value: vi
+        - label: Volapük
+          value: vo
+        - label: Walloon
+          value: wa
+        - label: Welsh
+          value: cy
+        - label: Western Frisian
+          value: fy
+        - label: Wolof
+          value: wo
+        - label: Xhosa
+          value: xh
+        - label: Yiddish
+          value: yi
+        - label: Yoruba
+          value: yo
+        - label: Zhuang
+          value: za
+        - label: Zulu
+          value: zu
+      required: false
+      type: select
+    - description: 'Where it works, published as typed in the structured data: country codes (FR, DE), regions, Worldwide…'
+      fields:
+      - label: Name
+        name: name
+        required: false
+        type: string
+      label: Areas served
+      list:
+        collapsible:
+          collapsed: true
+      name: area_served
+      required: false
+      type: object
+    - fields:
+      - label: Street
+        name: street
+        required: false
+        type: string
+      - label: Postal code
+        name: zipcode
+        required: false
+        type: string
+      - label: City
+        name: city
+        required: false
+        type: string
+      - description: Shown in the language of the page, and published as its ISO code (FR, ES, BE…) in the structured data.
+        label: Country
+        name: country_code
+        options:
+          values:
+          - label: Afghanistan
+            value: AF
+          - label: Åland Islands
+            value: AX
+          - label: Albania
+            value: AL
+          - label: Algeria
+            value: DZ
+          - label: American Samoa
+            value: AS
+          - label: Andorra
+            value: AD
+          - label: Angola
+            value: AO
+          - label: Anguilla
+            value: AI
+          - label: Antarctica
+            value: AQ
+          - label: Antigua & Barbuda
+            value: AG
+          - label: Argentina
+            value: AR
+          - label: Armenia
+            value: AM
+          - label: Aruba
+            value: AW
+          - label: Australia
+            value: AU
+          - label: Austria
+            value: AT
+          - label: Azerbaijan
+            value: AZ
+          - label: Bahamas
+            value: BS
+          - label: Bahrain
+            value: BH
+          - label: Bangladesh
+            value: BD
+          - label: Barbados
+            value: BB
+          - label: Belarus
+            value: BY
+          - label: Belgium
+            value: BE
+          - label: Belize
+            value: BZ
+          - label: Benin
+            value: BJ
+          - label: Bermuda
+            value: BM
+          - label: Bhutan
+            value: BT
+          - label: Bolivia
+            value: BO
+          - label: Bosnia & Herzegovina
+            value: BA
+          - label: Botswana
+            value: BW
+          - label: Bouvet Island
+            value: BV
+          - label: Brazil
+            value: BR
+          - label: British Indian Ocean Territory
+            value: IO
+          - label: British Virgin Islands
+            value: VG
+          - label: Brunei
+            value: BN
+          - label: Bulgaria
+            value: BG
+          - label: Burkina Faso
+            value: BF
+          - label: Burundi
+            value: BI
+          - label: Cambodia
+            value: KH
+          - label: Cameroon
+            value: CM
+          - label: Canada
+            value: CA
+          - label: Cape Verde
+            value: CV
+          - label: Caribbean Netherlands
+            value: BQ
+          - label: Cayman Islands
+            value: KY
+          - label: Central African Republic
+            value: CF
+          - label: Chad
+            value: TD
+          - label: Chile
+            value: CL
+          - label: China
+            value: CN
+          - label: Christmas Island
+            value: CX
+          - label: Cocos (Keeling) Islands
+            value: CC
+          - label: Colombia
+            value: CO
+          - label: Comoros
+            value: KM
+          - label: 'Congo - Brazzaville'
+            value: CG
+          - label: 'Congo - Kinshasa'
+            value: CD
+          - label: Cook Islands
+            value: CK
+          - label: Costa Rica
+            value: CR
+          - label: Côte d’Ivoire
+            value: CI
+          - label: Croatia
+            value: HR
+          - label: Cuba
+            value: CU
+          - label: Curaçao
+            value: CW
+          - label: Cyprus
+            value: CY
+          - label: Czechia
+            value: CZ
+          - label: Denmark
+            value: DK
+          - label: Djibouti
+            value: DJ
+          - label: Dominica
+            value: DM
+          - label: Dominican Republic
+            value: DO
+          - label: Ecuador
+            value: EC
+          - label: Egypt
+            value: EG
+          - label: El Salvador
+            value: SV
+          - label: Equatorial Guinea
+            value: GQ
+          - label: Eritrea
+            value: ER
+          - label: Estonia
+            value: EE
+          - label: Eswatini
+            value: SZ
+          - label: Ethiopia
+            value: ET
+          - label: Falkland Islands
+            value: FK
+          - label: Faroe Islands
+            value: FO
+          - label: Fiji
+            value: FJ
+          - label: Finland
+            value: FI
+          - label: France
+            value: FR
+          - label: French Guiana
+            value: GF
+          - label: French Polynesia
+            value: PF
+          - label: French Southern and Antarctic Lands
+            value: TF
+          - label: Gabon
+            value: GA
+          - label: Gambia
+            value: GM
+          - label: Georgia
+            value: GE
+          - label: Germany
+            value: DE
+          - label: Ghana
+            value: GH
+          - label: Gibraltar
+            value: GI
+          - label: Greece
+            value: GR
+          - label: Greenland
+            value: GL
+          - label: Grenada
+            value: GD
+          - label: Guadeloupe
+            value: GP
+          - label: Guam
+            value: GU
+          - label: Guatemala
+            value: GT
+          - label: Guernsey
+            value: GG
+          - label: Guinea
+            value: GN
+          - label: Guinea-Bissau
+            value: GW
+          - label: Guyana
+            value: GY
+          - label: Haiti
+            value: HT
+          - label: Heard Island & McDonald Islands
+            value: HM
+          - label: Honduras
+            value: HN
+          - label: Hong Kong SAR China
+            value: HK
+          - label: Hungary
+            value: HU
+          - label: Iceland
+            value: IS
+          - label: India
+            value: IN
+          - label: Indonesia
+            value: ID
+          - label: Iran
+            value: IR
+          - label: Iraq
+            value: IQ
+          - label: Ireland
+            value: IE
+          - label: Isle of Man
+            value: IM
+          - label: Israel
+            value: IL
+          - label: Italy
+            value: IT
+          - label: Jamaica
+            value: JM
+          - label: Japan
+            value: JP
+          - label: Jersey
+            value: JE
+          - label: Jordan
+            value: JO
+          - label: Kazakhstan
+            value: KZ
+          - label: Kenya
+            value: KE
+          - label: Kiribati
+            value: KI
+          - label: Kuwait
+            value: KW
+          - label: Kyrgyzstan
+            value: KG
+          - label: Laos
+            value: LA
+          - label: Latvia
+            value: LV
+          - label: Lebanon
+            value: LB
+          - label: Lesotho
+            value: LS
+          - label: Liberia
+            value: LR
+          - label: Libya
+            value: LY
+          - label: Liechtenstein
+            value: LI
+          - label: Lithuania
+            value: LT
+          - label: Luxembourg
+            value: LU
+          - label: Macao SAR China
+            value: MO
+          - label: Madagascar
+            value: MG
+          - label: Malawi
+            value: MW
+          - label: Malaysia
+            value: MY
+          - label: Maldives
+            value: MV
+          - label: Mali
+            value: ML
+          - label: Malta
+            value: MT
+          - label: Marshall Islands
+            value: MH
+          - label: Martinique
+            value: MQ
+          - label: Mauritania
+            value: MR
+          - label: Mauritius
+            value: MU
+          - label: Mayotte
+            value: YT
+          - label: Mexico
+            value: MX
+          - label: Micronesia
+            value: FM
+          - label: Moldova
+            value: MD
+          - label: Monaco
+            value: MC
+          - label: Mongolia
+            value: MN
+          - label: Montenegro
+            value: ME
+          - label: Montserrat
+            value: MS
+          - label: Morocco
+            value: MA
+          - label: Mozambique
+            value: MZ
+          - label: Myanmar (Burma)
+            value: MM
+          - label: Namibia
+            value: NA
+          - label: Nauru
+            value: NR
+          - label: Nepal
+            value: NP
+          - label: Netherlands
+            value: NL
+          - label: New Caledonia
+            value: NC
+          - label: New Zealand
+            value: NZ
+          - label: Nicaragua
+            value: NI
+          - label: Niger
+            value: NE
+          - label: Nigeria
+            value: NG
+          - label: Niue
+            value: NU
+          - label: Norfolk Island
+            value: NF
+          - label: North Korea
+            value: KP
+          - label: North Macedonia
+            value: MK
+          - label: Northern Mariana Islands
+            value: MP
+          - label: Norway
+            value: 'NO'
+          - label: Oman
+            value: OM
+          - label: Pakistan
+            value: PK
+          - label: Palau
+            value: PW
+          - label: Palestinian Territories
+            value: PS
+          - label: Panama
+            value: PA
+          - label: Papua New Guinea
+            value: PG
+          - label: Paraguay
+            value: PY
+          - label: Peru
+            value: PE
+          - label: Philippines
+            value: PH
+          - label: Pitcairn Islands
+            value: PN
+          - label: Poland
+            value: PL
+          - label: Portugal
+            value: PT
+          - label: Puerto Rico
+            value: PR
+          - label: Qatar
+            value: QA
+          - label: Réunion
+            value: RE
+          - label: Romania
+            value: RO
+          - label: Russia
+            value: RU
+          - label: Rwanda
+            value: RW
+          - label: Samoa
+            value: WS
+          - label: San Marino
+            value: SM
+          - label: São Tomé & Príncipe
+            value: ST
+          - label: Saudi Arabia
+            value: SA
+          - label: Senegal
+            value: SN
+          - label: Serbia
+            value: RS
+          - label: Seychelles
+            value: SC
+          - label: Sierra Leone
+            value: SL
+          - label: Singapore
+            value: SG
+          - label: Sint Maarten
+            value: SX
+          - label: Slovakia
+            value: SK
+          - label: Slovenia
+            value: SI
+          - label: Solomon Islands
+            value: SB
+          - label: Somalia
+            value: SO
+          - label: South Africa
+            value: ZA
+          - label: South Georgia & South Sandwich Islands
+            value: GS
+          - label: South Korea
+            value: KR
+          - label: South Sudan
+            value: SS
+          - label: Spain
+            value: ES
+          - label: Sri Lanka
+            value: LK
+          - label: St. Barthélemy
+            value: BL
+          - label: St. Helena, Ascension & Tristan da Cunha
+            value: SH
+          - label: St. Kitts & Nevis
+            value: KN
+          - label: St. Lucia
+            value: LC
+          - label: St. Martin
+            value: MF
+          - label: St. Pierre & Miquelon
+            value: PM
+          - label: St. Vincent & Grenadines
+            value: VC
+          - label: Sudan
+            value: SD
+          - label: Suriname
+            value: SR
+          - label: Svalbard & Jan Mayen
+            value: SJ
+          - label: Sweden
+            value: SE
+          - label: Switzerland
+            value: CH
+          - label: Syria
+            value: SY
+          - label: Taiwan
+            value: TW
+          - label: Tajikistan
+            value: TJ
+          - label: Tanzania
+            value: TZ
+          - label: Thailand
+            value: TH
+          - label: Timor-Leste
+            value: TL
+          - label: Togo
+            value: TG
+          - label: Tokelau
+            value: TK
+          - label: Tonga
+            value: TO
+          - label: Trinidad & Tobago
+            value: TT
+          - label: Tunisia
+            value: TN
+          - label: Türkiye
+            value: TR
+          - label: Turkmenistan
+            value: TM
+          - label: Turks & Caicos Islands
+            value: TC
+          - label: Tuvalu
+            value: TV
+          - label: U.S. Outlying Islands
+            value: UM
+          - label: U.S. Virgin Islands
+            value: VI
+          - label: Uganda
+            value: UG
+          - label: Ukraine
+            value: UA
+          - label: United Arab Emirates
+            value: AE
+          - label: United Kingdom
+            value: GB
+          - label: United States
+            value: US
+          - label: Uruguay
+            value: UY
+          - label: Uzbekistan
+            value: UZ
+          - label: Vanuatu
+            value: VU
+          - label: Vatican City
+            value: VA
+          - label: Venezuela
+            value: VE
+          - label: Vietnam
+            value: VN
+          - label: Wallis & Futuna
+            value: WF
+          - label: Western Sahara
+            value: EH
+          - label: Yemen
+            value: YE
+          - label: Zambia
+            value: ZM
+          - label: Zimbabwe
+            value: ZW
+        required: false
+        type: select
+      - description: 'Easily find contact details: https://www.latlong.net/convert-address-to-lat-long.html'
+        fields:
+        - label: Latitude
+          name: lat
+          options: {}
+          required: false
+          type: number
+        - label: Longitude
+          name: lng
+          options: {}
+          required: false
+          type: number
+        label: Geographic coordinates
+        name: coordinates
+        required: false
+        type: object
+      label: Address
+      name: address
+      required: false
+      type: object
+    - fields:
+      - label: Email
+        name: email
+        required: false
+        type: string
+      - description: International format, e.g. +33 1 23 45 67 89
+        label: Telephone Number
+        name: phone
+        required: false
+        type: string
+      - description: International format, e.g. +33 1 23 45 67 89
+        label: Fax
+        name: fax
+        required: false
+        type: string
+      label: Contact
+      name: contact
+      required: false
+      type: object
+    - description: Its distinctions and rankings (e.g. Chambers Global 2026), published in the structured data.
+      fields:
+      - label: Title
+        name: title
+        required: false
+        type: string
+      label: Awards
+      list:
+        collapsible:
+          collapsed: true
+      name: awards
+      required: false
+      type: object
+    - description: Intra-community VAT number, e.g. FR12345678901.
+      label: VAT number
+      name: vat_id
+      required: false
+      type: string
+    - description: Tax identifier of the organization (the SIREN number in France).
+      label: Tax ID
+      name: tax_id
+      required: false
+      type: string
+    label: Organization – Identity, locations and awards
+    name: organization
+    path: data/organization.yml
+    type: file
+  - fields:
+    - description: 'How the organization is described in the structured data: its schema.org type, a logo search engines can read, its profiles on other sites. Its identity — legal name, head office, awards… — is set in Config › Organization.'
+      fields:
+      - description: Schema.org type of the entity. An Organization subtype makes a place an office of the organization; a Place subtype leaves it a location.
+        label: Schema.org type
+        name: type
+        options:
+          values:
+          - label: Organization (generic)
+            value: Organization
+          - label: Company
+            value: Corporation
+          - label: Local business
+            value: LocalBusiness
+          - label: Professional service
+            value: ProfessionalService
+          - label: Educational organization
+            value: EducationalOrganization
+          - label: NGO / non-profit
+            value: NGO
+          - label: Government organization
+            value: GovernmentOrganization
+          - label: News media organization
+            value: NewsMediaOrganization
+          - label: Research organization
+            value: ResearchOrganization
+          - label: Sports organization
+            value: SportsOrganization
+          - label: Place (generic)
+            value: Place
+          - label: Landmark or historical building
+            value: LandmarksOrHistoricalBuildings
+          - label: Tourist attraction
+            value: TouristAttraction
+          - label: Civic structure
+            value: CivicStructure
+          - label: Accommodation
+            value: Accommodation
+          - label: Residence
+            value: Residence
+        required: false
+        type: select
+      - description: 'For search engines, when the header logo is an SVG or is small: a PNG or JPG of at least 112 × 112 px that reads well on a white background. Leave empty to use the header logo.'
+        label: Logo for search engines
+        name: logo
+        options:
+          media: images
+        required: false
+        type: image
+      - description: 'Pages that describe the organization on other sites: a Chambers or Legal 500 profile, Wikipedia, Wikidata… They help search engines recognize it. The social profiles come from the social menu.'
+        fields:
+        - description: Absolute URL (e.g. https://www.example.com)
+          label: URL
+          name: url
+          required: false
+          type: string
+        label: External profiles
+        list:
+          collapsible:
+            collapsed: true
+        name: same_as
+        required: false
+        type: object
+      label: Organization
+      name: organization
+      required: false
+      type: object
+    - description: 'The page presenting the offices: each one is described there in the structured data. Leave empty for the /contact page.'
+      label: Contact page
+      name: contact_page
+      options:
+        collection: pages
+        image: '{image.src}'
+        label: '{title}'
+        search: title
+        value: '{title}'
+      required: false
+      type: reference
+    - default: true
+      description: Includes email addresses in the structured data. Turn off to limit automated harvesting.
+      label: Publish email addresses?
+      name: email
+      required: false
+      type: boolean
+    label: Structured data – schema.org
+    name: schema
+    path: data/schema.yml
+    type: file
+  - fields:
     - label: Title
       name: title
       required: false
@@ -289,6 +1432,34 @@ content:
     label: SEO – Site metadata for search engines
     name: seo
     path: data/seo.yml
+    type: file
+  - fields:
+    - description: 'Fill it in the default language only. Documentation: https://llmstxt.org/'
+      label: Body
+      name: body
+      options:
+        media: false
+        preserve:
+        - hugo-shortcodes
+      required: false
+      type: rich-text
+    label: GEO – Site index for language models (llms.txt)
+    name: llms
+    path: data/llms.yml
+    type: file
+  - fields:
+    - description: 'Fill it in the default language only. Documentation: https://llmstxt.org/'
+      label: Body
+      name: body
+      options:
+        media: false
+        preserve:
+        - hugo-shortcodes
+      required: false
+      type: rich-text
+    label: GEO – Full text of the site for language models (llms-full.txt)
+    name: llms-full
+    path: data/llms-full.yml
     type: file
   label: Config
   name: config
