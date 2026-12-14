@@ -57,10 +57,6 @@ admin:
     menus:
       files:
         - nav-legal
-    config:
-      files:
-        - footer
-        - seo
     pages:
       fields:
         - draft
