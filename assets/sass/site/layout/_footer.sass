@@ -2,19 +2,32 @@ footer[role="contentinfo"]
     .logo 
         img
             height: 180px
-    .top,
-    .bottom
+    .top > .container,
+    .bottom > .container
         align-items: center
         display: flex
         flex-direction: column
         justify-content: center
         text-align: center
+    .brand
+        align-items: center
+        display: flex
+        flex-direction: column
+    // On mobile, only the information keeps the gutter above it, as in v1
+    .top div
+        @include media-breakpoint-down(md)
+            padding-top: 0
+    .top .information
+        @include media-breakpoint-down(md)
+            padding-top: $grid-gutter-width
     
     .logo
         @include margin-bottom($global-spacing-md)
     .bottom
         @include margin-top($spacer)
         padding-top: 0
+        .row
+            padding-top: 0
 
     .nav-link 
         --bs-nav-link-font-size: .625rem

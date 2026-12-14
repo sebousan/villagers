@@ -1,4 +1,4 @@
-{{- $container := .container | default true -}}
+{{- $container := .container | default false -}}
 {{- with .heading }}
   {{- if or .surtitle .title .text }}
     <header class="heading" {{- partial "func/SetParallax.html" (dict "element" "heading") }}>
@@ -7,7 +7,7 @@
         <p class="surtitle">{{ partial "func/PrepareHTML.html" . }}</p>
       {{ end -}}
       {{- with .title }}
-        <h2 id="{{ . | anchorize }}">{{ partial "func/PrepareHTML.html" . }}</h2>
+        {{ partial "commons/heading-title.html" (dict "title" .) }}
       {{ end -}}
       {{- with .text }}
         {{ partial "commons/text.html" (dict "text" .) }}

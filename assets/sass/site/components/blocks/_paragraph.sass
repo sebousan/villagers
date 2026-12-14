@@ -1,12 +1,19 @@
 .block-paragraph
-    .container
+    .paragraph .heading
+        margin-bottom: 1rem
+    .paragraph
         @include media-breakpoint-up(md)
             align-items: center
             display: grid
             column-gap: 6.25rem
             grid-template-columns: 1fr 1fr
-            h2
+            .heading
+                align-items: flex-start
                 grid-column: 1
-                margin-bottom: 0
+                margin: 0
+                max-width: none
+                text-align: left
+                h2
+                    margin-bottom: 0
             .text
                 grid-column: 2

@@ -5,3 +5,17 @@
         min-width: 300px
     @include media-breakpoint-up(lg)
         min-width: 400px
+
+// Play/pause button of the autoplay videos (hugolify-theme v2): an icon, not
+// one of the wide buttons of the site
+.btn-toggle-video
+    --bs-btn-color: #{$secondary}
+    --bs-btn-hover-color: #{$secondary}
+    --bs-btn-active-color: #{$secondary}
+    --bs-btn-border-width: 0
+    --bs-btn-padding-x: .75rem
+    --bs-btn-padding-y: .75rem
+    line-height: 1
+    margin: 1rem
+    min-width: 0
+    z-index: 1

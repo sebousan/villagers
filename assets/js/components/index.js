@@ -1,13 +1,14 @@
 import './menu';
-// import './toc';
 import './video';
 
-
+// Reel of the hero: plays while its modal is open
 const modalElement = document.getElementById('modalVideo');
-const videoModalElement = modalElement.getElementsByTagName('video')[0];
-modalElement.addEventListener('hide.bs.modal', event => {
-  videoModalElement.pause();
-})
-modalElement.addEventListener('shown.bs.modal', event => {
-  videoModalElement.play();
-})
+if (modalElement) {
+  const videoModalElement = modalElement.getElementsByTagName('video')[0];
+  modalElement.addEventListener('hide.bs.modal', () => {
+    videoModalElement.pause();
+  });
+  modalElement.addEventListener('shown.bs.modal', () => {
+    videoModalElement.play();
+  });
+}

@@ -1,0 +1,24 @@
+{{/* UI */}}
+{{- $ui := partial "func/GetBlockUI" (merge (dict "type" "title") .) -}}
+
+{{/* Class */}}
+{{- $blockClass := partial "func/GetBlockClasses" (dict "type" "title" "ui" $ui) -}}
+
+{{/* Heading, with the image of the block */}}
+{{- $heading := .heading -}}
+{{- with .image }}
+  {{- $heading = $heading | merge (dict "image" .) }}
+{{- end }}
+
+{{/* Context */}}
+{{- $context := merge . (dict "ui" $ui "heading" $heading) -}}
+
+<section class="{{- $blockClass }}" {{- partial "func/SetAnim.html" (dict "element" "block") }}>
+  {{- with .video }}
+    {{- $video := . | merge (dict "autoplay" true "loop" true) -}}
+    {{ partial "commons/video.html" $video }}
+  {{- end }}
+{{- partial "func/SetContainerRowColStart.html" (dict "grid" $ui.grid "class" $ui.rowClass) -}}
+  {{ partial "blocks/templates/title/header.html" $context }}
+{{- partial "func/SetContainerRowColEnd.html" (dict "grid" $ui.grid "class" $ui.rowClass) -}}
+</section>

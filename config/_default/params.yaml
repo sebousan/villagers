@@ -1,5 +1,9 @@
 _merge: deep
 
+# Icons: Bootstrap Icons names (hugolify-theme-icons-bootstrap)
+icons:
+  set: bootstrap
+
 # Javascripts
 animation: false
 bootstrap:
@@ -24,12 +28,13 @@ image:
   retina:
     desktop: true
 hero:
-  cover: 1600x800
-  cover_mobile: 360x700
+  cover:
+    desktop: 1600x800
+    mobile: 360x700
 blocks:
   editorial:
-    desktop: 720x1054
-    mobile: 375x469
+    image:
+      ratio: 0.6831 # 720x1054, width / height (mobile crop in site/components/blocks/_editorial.sass)
 
 # Admin
 admin:
@@ -49,12 +54,12 @@ admin:
   collections:
     indexes:
       enable: false
+    menus:
+      files:
+        - nav-legal
     config:
       files:
-        # - nav-primary
-        - nav-legal
-        # - nav-social 
-        - footer 
+        - footer
         - seo
     pages:
       fields:

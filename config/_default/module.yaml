@@ -1,3 +1,14 @@
 imports:
-  - path: github.com/hugolify/hugolify-theme
-  - path: github.com/hugolify/hugolify-admin
+
+  # Styling layer, before the core theme so its layouts win
+  - path: github.com/hugolify/hugolify-theme-bootstrap # CSS and JS
+
+  # Core theme
+  - path: github.com/hugolify/hugolify-theme/v2 # HTML and Go Template
+
+  # Icons: the engine, plus Bootstrap Icons (params icons.set: bootstrap)
+  - path: github.com/hugolify/hugolify-theme-icons
+  - path: github.com/hugolify/hugolify-theme-icons-bootstrap
+
+  # CMS
+  - path: github.com/hugolify/hugolify-admin/v2

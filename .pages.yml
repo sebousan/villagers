@@ -1,114 +1,32 @@
+
 settings:
   hide: true
+  content:
+    merge: true
+
+
 
 media:
   - name: images
-    label: 'Images'
-    input: assets/images/uploads
-    output: /images/uploads
-    categories: [ image ]
+    label: "Images"
+    input: "assets/images/uploads"
+    output: "/images/uploads"
+    categories: ["image"]
   - name: videos
-    label: 'Videos'
-    input: static/assets/videos
-    output: /assets/videos
-    categories: [ video ]
-  
-
+    label: "Videos"
+    input: "static/assets/videos"
+    output: "/assets/videos"
+    categories: ["video"]
   - name: clients
-    label: 'Pitch clients'
-    input: static/clients
-    output: /clients
-    extensions: [ html ]
+    label: "Pitch clients"
+    input: "static/clients"
+    output: "/clients"
+    extensions: ["html"]
+
+
 
 
 content:
-- fields:
-  - fields:
-    - label: Title
-      name: title
-      required: false
-      type: string
-    - description: Absolute URL (e.g https://www.example.com)
-      label: URL
-      name: url
-      required: false
-      type: string
-    - label: New window?
-      name: blank
-      required: false
-      type: boolean
-    label: Links
-    list:
-      collapsible:
-        collapsed: false
-    name: links
-    required: false
-    type: object
-  i18n: true
-  label: Legals navigation (mentions, policy…)
-  name: legal
-  path: data/menu/legal.yml
-  type: file
-- fields:
-  - label: Title
-    name: title
-    required: false
-    type: string
-  - label: Text
-    name: text
-    required: false
-    type: text
-  - fields:
-    - label: Text
-      name: text
-      required: false
-      type: string
-    - description: Absolute URL (e.g https://www.example.com)
-      label: URL
-      name: url
-      required: false
-      type: string
-    - label: New window?
-      name: blank
-      required: false
-      type: boolean
-    label: CTA
-    name: cta
-    required: false
-    type: object
-  i18n: true
-  label: Information text at the bottom of the site
-  name: footer
-  path: data/footer.yml
-  type: file
-- fields:
-  - label: Title
-    name: title
-    required: false
-    type: string
-  - description: Displayed in tabs, search results, and in SMS/Messages/Social networks
-      preview
-    label: Description
-    name: description
-    required: false
-    type: text
-  - description: Image used for social networks and links
-    label: Sharing image
-    name: image
-    options:
-      media: images
-    required: false
-    type: image
-  - description: Username
-    label: Twitter/X
-    name: twitter
-    required: false
-    type: string
-  i18n: true
-  label: Global SEO (Search Engine Optimization)
-  name: seo
-  path: data/seo.yml
-  type: file
 - description: All pages
   fields:
   - default: true
@@ -116,14 +34,12 @@ content:
     name: draft
     required: false
     type: boolean
-  - description: Displayed in tabs, search results, and in SMS/Messages/Social networks
-      preview
+  - description: Displayed in tabs, search results, and in SMS/Messages/Social networks preview
     label: Page title
     name: title
     required: true
     type: string
-  - description: Displayed in tabs, search results, and in SMS/Messages/Social networks
-      preview
+  - description: Displayed in tabs, search results, and in SMS/Messages/Social networks preview
     label: Description
     name: description
     required: false
@@ -137,6 +53,8 @@ content:
       name: text
       options:
         media: false
+        preserve:
+        - hugo-shortcodes
       required: false
       type: rich-text
     - fields:
@@ -235,17 +153,207 @@ content:
     type: object
   - blockKey: type
     blocks:
+    - component: editorial
+      name: editorial
+    - component: form
+      name: form
+    - component: paragraph
+      name: paragraph
+    - component: title
+      name: title
+    label: Blocks
+    list: true
+    name: blocks
+    required: false
+    type: block
+  filename: '{primary}/_index.md'
+  icon: File01
+  label: Pages
+  name: pages
+  path: content
+  type: collection
+  view:
+    fields:
+    - title
+    - draft
+    layout: tree
+    node:
+      filename: _index.md
+      hideDirs: all
+- description: All menus
+  items:
+  - fields:
     - fields:
-      - label: Direction
-        name: direction
-        options:
-          values:
-          - label: Text on the left / image on the right
-            value: ltr
-          - label: Image on the left / text on the right
-            value: rtl
+      - label: Title
+        name: title
         required: false
-        type: select
+        type: string
+      - description: Absolute URL (e.g. https://www.example.com)
+        label: URL
+        name: url
+        required: false
+        type: string
+      - label: New window?
+        name: blank
+        required: false
+        type: boolean
+      label: Links
+      list:
+        collapsible:
+          collapsed: false
+      name: links
+      required: false
+      type: object
+    label: Legals navigation (mentions, policy…)
+    name: legal
+    path: data/menu/legal.yml
+    type: file
+  label: Menus
+  name: menus
+  type: group
+- description: All config
+  items:
+  - fields:
+    - label: Title
+      name: title
+      required: false
+      type: string
+    - label: Text
+      name: text
+      required: false
+      type: text
+    - fields:
+      - label: Text
+        name: text
+        required: false
+        type: string
+      - description: Absolute URL (e.g. https://www.example.com)
+        label: URL
+        name: url
+        required: false
+        type: string
+      - label: New window?
+        name: blank
+        required: false
+        type: boolean
+      label: CTA
+      name: cta
+      required: false
+      type: object
+    - blockKey: type
+      blocks:
+      - component: editorial
+        name: editorial
+      - component: form
+        name: form
+      - component: paragraph
+        name: paragraph
+      - component: title
+        name: title
+      label: Blocks
+      list: true
+      name: blocks
+      required: false
+      type: block
+    label: Footer – Blocks and information text at the bottom of the site
+    name: footer
+    path: data/footer.yml
+    type: file
+  - fields:
+    - label: Title
+      name: title
+      required: false
+      type: string
+    - description: Displayed in tabs, search results, and in SMS/Messages/Social networks preview
+      label: Description
+      name: description
+      required: false
+      type: text
+    - description: The organization’s tagline, published in the structured data.
+      label: Slogan
+      name: slogan
+      required: false
+      type: string
+    - description: Image used for social networks and links
+      label: Sharing image
+      name: image
+      options:
+        media: images
+      required: false
+      type: image
+    - description: Username
+      label: Twitter/X
+      name: twitter
+      required: false
+      type: string
+    label: SEO – Site metadata for search engines
+    name: seo
+    path: data/seo.yml
+    type: file
+  label: Config
+  name: config
+  type: group
+
+
+components:
+  editorial:
+    fields:
+    - label: Direction
+      name: direction
+      options:
+        values:
+        - label: Text on the left / image on the right
+          value: ltr
+        - label: Image on the left / text on the right
+          value: rtl
+      required: false
+      type: select
+    - label: Surtitle
+      name: surtitle
+      required: false
+      type: string
+    - label: Title
+      name: title
+      required: false
+      type: string
+    - label: Text
+      name: text
+      options:
+        media: false
+        preserve:
+        - hugo-shortcodes
+      required: false
+      type: rich-text
+    - fields:
+      - description: 'Resize and compress image before sending : https://bulkresizephotos.com/fr?quality=90&type=width&width=1600'
+        label: Image
+        name: src
+        options:
+          media: images
+        required: false
+        type: image
+      - description: For an image that conveys information (leave blank if decorative image)
+        label: Text alternative
+        name: alt
+        required: false
+        type: string
+      - label: Credit
+        name: credit
+        options:
+          media: false
+          preserve:
+          - hugo-shortcodes
+        required: false
+        type: rich-text
+      label: Image
+      name: image
+      required: false
+      type: object
+    label: Editorial
+    type: object
+  form:
+    fields:
+    - fields:
       - label: Surtitle
         name: surtitle
         required: false
@@ -258,258 +366,261 @@ content:
         name: text
         options:
           media: false
+          preserve:
+          - hugo-shortcodes
         required: false
         type: rich-text
-      - fields:
-        - description: 'Resize and compress image before sending : https://bulkresizephotos.com/fr?quality=90&type=width&width=1600'
-          label: Image
-          name: src
-          options:
-            media: images
-          required: false
-          type: image
-        - description: For an image that conveys information (leave blank if decorative
-            image)
-          label: Text alternative
-          name: alt
-          required: false
-          type: string
-        - label: Credit
-          name: credit
-          options:
-            media: false
-          required: false
-          type: rich-text
-        label: Image
-        name: image
-        required: false
-        type: object
-      label: Editorial
-      name: editorial
+      label: Heading
+      name: heading
       required: false
       type: object
+    - description: Horizontal size (excluding mobile)
+      label: Grid
+      name: grid
+      options:
+        values:
+        - label: Container
+          value: container
+        - label: Small
+          value: small
+        - label: Medium
+          value: medium
+        - label: Large
+          value: large
+        - label: Full
+          value: full
+      required: false
+      type: select
+    - description: Horizontal position (excluding mobile)
+      label: Offset
+      name: offset
+      options:
+        values:
+        - label: Start
+          value: start
+        - label: Center
+          value: center
+        - label: End
+          value: end
+      required: false
+      type: select
+    - label: Name
+      name: name
+      required: false
+      type: string
+    - label: Send button text
+      name: submit
+      required: false
+      type: string
     - fields:
-      - fields:
-        - label: Surtitle
-          name: surtitle
-          required: false
-          type: string
+      - label: Label
+        name: label
+        required: false
+        type: string
+      - description: Identifier sent with the form. On a multilingual site, it must be identical in all languages.
+        label: Name
+        name: name
+        pattern:
+          message: Contain only letters, numbers, hyphens, and underscores, with no spaces, accents, or special characters
+          regex: ^(|[A-Za-z0-9_-]+)$
+        required: false
+        type: string
+      - default: text
+        label: Type
+        name: type
+        options:
+          values:
+          - label: Checkbox
+            value: checkbox
+          - label: Email
+            value: email
+          - label: File
+            value: file
+          - label: Radio
+            value: radio
+          - label: Select
+            value: select
+          - label: Tel
+            value: tel
+          - label: Text
+            value: text
+          - label: Textarea
+            value: textarea
+        required: true
+        type: select
+      - description: Only for select fields
+        fields:
         - label: Title
           name: title
           required: false
           type: string
-        - label: Text
-          name: text
-          options:
-            media: false
-          required: false
-          type: rich-text
-        label: Heading
-        name: heading
-        required: false
-        type: object
-      - default: large
-        label: Grid
-        name: grid
-        options:
-          values:
-          - label: Small
-            value: small
-          - label: Medium
-            value: medium
-          - label: Large
-            value: large
-          - label: Container
-            value: container
-          - label: Full
-            value: full
-        required: true
-        type: select
-      - label: Offset
-        name: offset
-        options:
-          values:
-          - label: Start
-            value: start
-          - label: Center
-            value: center
-          - label: End
-            value: end
-        required: false
-        type: select
-      - label: Name
-        name: name
-        required: false
-        type: string
-      - label: Send button text
-        name: submit
-        required: false
-        type: string
-      - fields:
-        - label: Label
-          name: label
-          required: false
-          type: string
-        - label: Name
-          name: name
-          required: false
-          type: string
-        - default: text
-          label: Type
-          name: type
-          options:
-            values:
-            - label: Email
-              value: email
-            - label: Checkbox
-              value: checkbox
-            - label: Radio
-              value: radio
-            - label: Select
-              value: select
-            - label: Tel
-              value: tel
-            - label: Text
-              value: text
-            - label: Textarea
-              value: textarea
-          required: true
-          type: select
-        - description: Only for select fields
-          fields:
-          - label: Title
-            name: title
-            required: false
-            type: string
-          - label: Value
-            name: value
-            required: false
-            type: string
-          label: Options
-          list:
-            collapsible:
-              collapsed: true
-          name: options
-          required: false
-          type: object
-        - description: Only for checkbox and radio fields
-          label: Value
+        - label: Value
           name: value
           required: false
           type: string
-        - label: Required
-          name: required
-          required: false
-          type: boolean
-        - label: Full width field?
-          name: full
-          required: false
-          type: boolean
-        - label: Placeholder
-          name: placeholder
-          required: false
-          type: string
-        - label: Autocomplete
-          name: autocomplete
-          options:
-            values:
-            - label: Email
-              value: email
-            - label: Tel
-              value: tel
-            - label: Title
-              value: honorific-prefix
-            - label: Firstname
-              value: given-name
-            - label: Lastname
-              value: family-name
-            - label: Name
-              value: name
-            - label: Street
-              value: street-address
-            - label: Address level1
-              value: address-level1
-            - label: Address level2
-              value: address-level2
-            - label: Postal code
-              value: postal-code
-            - label: Country name
-              value: country-name
-            - label: Organization
-              value: organization
-          required: false
-          type: select
-        label: Fields
+        label: Options
         list:
           collapsible:
             collapsed: true
-        name: items
+        name: options
         required: false
         type: object
-      label: Form
-      name: form
+      - description: Only for checkbox and radio fields
+        label: Value
+        name: value
+        required: false
+        type: string
+      - description: 'Only for file fields (ex: .pdf, .doc, .docx)'
+        label: Accepted extensions
+        name: accept
+        required: false
+        type: string
+      - description: 'Validation regular expression (ex: [0-9]{5}). Only for input fields'
+        label: Pattern
+        name: pattern
+        required: false
+        type: string
+      - description: 'Only for input fields and text areas (ex: 500)'
+        label: Maximum length
+        name: maxlength
+        options:
+          min: 1
+          step: 1
+        required: false
+        type: number
+      - label: Required
+        name: required
+        required: false
+        type: boolean
+      - label: Full width field?
+        name: full
+        required: false
+        type: boolean
+      - label: Placeholder
+        name: placeholder
+        required: false
+        type: string
+      - description: Tells the browser which saved data to suggest to prefill the field
+        label: Autocomplete
+        name: autocomplete
+        options:
+          values:
+          - label: Email
+            value: email
+          - label: Tel
+            value: tel
+          - label: Title
+            value: honorific-prefix
+          - label: Firstname
+            value: given-name
+          - label: Lastname
+            value: family-name
+          - label: Name
+            value: name
+          - label: Street
+            value: street-address
+          - label: Address level1
+            value: address-level1
+          - label: Address level2
+            value: address-level2
+          - label: Postal code
+            value: postal-code
+          - label: Country name
+            value: country-name
+          - label: Organization
+            value: organization
+        required: false
+        type: select
+      label: Fields
+      list:
+        collapsible:
+          collapsed: true
+      name: items
       required: false
       type: object
+    label: Form
+    type: object
+  paragraph:
+    fields:
+    - label: Surtitle
+      name: surtitle
+      required: false
+      type: string
+    - label: Title
+      name: title
+      required: false
+      type: string
+    - label: Text
+      name: text
+      options:
+        media: false
+        preserve:
+        - hugo-shortcodes
+      required: false
+      type: rich-text
     - fields:
-      - label: Surtitle
-        name: surtitle
-        required: false
-        type: string
-      - label: Title
-        name: title
-        required: false
-        type: string
       - label: Text
         name: text
+        required: false
+        type: string
+      - description: Absolute URL (e.g. https://www.example.com)
+        label: URL
+        name: url
+        required: false
+        type: string
+      - description: Enter code lang (e.g. fr) if different of the current page language
+        label: Language
+        name: lang
+        required: false
+        type: string
+      - label: New window?
+        name: blank
+        required: false
+        type: boolean
+      - label: Is this a link?
+        name: link
+        required: false
+        type: boolean
+      label: CTAs
+      list:
+        collapsible:
+          collapsed: true
+      name: ctas
+      required: false
+      type: object
+    - description: Set the layout, grid, alignment and theme of this block
+      fields:
+      - label: Theme
+        name: theme
         options:
-          media: false
+          values:
+          - label: Light
+            value: light
+          - label: Dark
+            value: dark
+          - label: Accent
+            value: accent
         required: false
-        type: rich-text
-      - fields:
-        - label: Text
-          name: text
-          required: false
-          type: string
-        - description: Absolute URL (e.g https://www.example.com)
-          label: URL
-          name: url
-          required: false
-          type: string
-        - description: Enter code lang (e.g. fr) if different of the current page
-            language
-          label: Language
-          name: lang
-          required: false
-          type: string
-        - label: New window?
-          name: blank
-          required: false
-          type: boolean
-        label: CTAs
-        list:
-          collapsible:
-            collapsed: true
-        name: ctas
-        required: false
-        type: object
-      - default: large
+        type: select
+      - description: Horizontal size (excluding mobile)
         label: Grid
         name: grid
         options:
           values:
+          - label: Container
+            value: container
           - label: Small
             value: small
           - label: Medium
             value: medium
           - label: Large
             value: large
-          - label: Container
-            value: container
           - label: Full
             value: full
-        required: true
+        required: false
         type: select
-      - label: Offset
+      - description: Horizontal position (excluding mobile)
+        label: Offset
         name: offset
         options:
           values:
@@ -521,7 +632,8 @@ content:
             value: end
         required: false
         type: select
-      - label: Alignment
+      - description: Text alignment
+        label: Alignment
         name: align
         options:
           values:
@@ -533,119 +645,106 @@ content:
             value: end
         required: false
         type: select
-      - default: false
-        label: With a background?
-        name: background
+      label: Layout & appearance
+      name: ui
+      required: false
+      type: object
+    label: Paragraph
+    type: object
+  title:
+    fields:
+    - fields:
+      - label: Surtitle
+        name: surtitle
         required: false
-        type: boolean
-      label: Paragraph
-      name: paragraph
+        type: string
+      - label: Title
+        name: title
+        required: false
+        type: string
+      - label: Text
+        name: text
+        options:
+          media: false
+          preserve:
+          - hugo-shortcodes
+        required: false
+        type: rich-text
+      label: Heading
+      name: heading
       required: false
       type: object
     - fields:
-      - fields:
-        - label: Surtitle
-          name: surtitle
-          required: false
-          type: string
-        - label: Title
-          name: title
-          required: false
-          type: string
-        - label: Text
-          name: text
-          options:
-            media: false
-          required: false
-          type: rich-text
-        label: Heading
-        name: heading
-        required: false
-        type: object
-      - fields:
-        - description: 'Resize and compress image before sending : https://bulkresizephotos.com/fr?quality=90&type=width&width=1600'
-          label: Image
-          name: src
-          options:
-            media: images
-          required: false
-          type: image
-        - description: For an image that conveys information (leave blank if decorative
-            image)
-          label: Text alternative
-          name: alt
-          required: false
-          type: string
-        - label: Credit
-          name: credit
-          options:
-            media: false
-          required: false
-          type: rich-text
+      - description: 'Resize and compress image before sending : https://bulkresizephotos.com/fr?quality=90&type=width&width=1600'
         label: Image
-        name: image
+        name: src
+        options:
+          media: images
         required: false
-        type: object
-      - fields:
-        - label: Is background?
-          name: background
-          required: false
-          type: boolean
-        - description: MP4 video file
-          label: MP4
-          name: mp4
-          options:
-            extensions:
-            - mp4
-            media: videos
-          required: false
-          type: file
-        - description: WEBM video file
-          label: WEBM
-          name: webm
-          options:
-            extensions:
-            - webm
-            media: videos
-          required: false
-          type: file
-        - description: MP4 video file for mobile
-          label: MP4 (Mobile)
-          name: mp4_mobile
-          options:
-            extensions:
-            - mp4
-            media: videos
-          required: false
-          type: file
-        - description: WEBM video file for mobile
-          label: WEBM (Mobile)
-          name: webm_mobile
-          options:
-            extensions:
-            - webm
-            media: videos
-          required: false
-          type: file
-        label: Video
-        name: video
+        type: image
+      - description: For an image that conveys information (leave blank if decorative image)
+        label: Text alternative
+        name: alt
         required: false
-        type: object
-      label: Title
-      name: title
+        type: string
+      - label: Credit
+        name: credit
+        options:
+          media: false
+          preserve:
+          - hugo-shortcodes
+        required: false
+        type: rich-text
+      label: Image
+      name: image
       required: false
       type: object
-    label: Blocs
-    list: true
-    name: blocks
-    required: false
-    type: block
-  filename: '{primary}/_index.md'
-  i18n: true
-  label: Pages
-  label_singular: Page
-  name: pages
-  path: content
-  type: collection
+    - fields:
+      - label: Is background?
+        name: background
+        required: false
+        type: boolean
+      - description: MP4 video file
+        label: MP4
+        name: mp4
+        options:
+          extensions:
+          - mp4
+          media: videos
+        required: false
+        type: file
+      - description: WEBM video file
+        label: WEBM
+        name: webm
+        options:
+          extensions:
+          - webm
+          media: videos
+        required: false
+        type: file
+      - description: MP4 video file for mobile
+        label: MP4 (Mobile)
+        name: mp4_mobile
+        options:
+          extensions:
+          - mp4
+          media: videos
+        required: false
+        type: file
+      - description: WEBM video file for mobile
+        label: WEBM (Mobile)
+        name: webm_mobile
+        options:
+          extensions:
+          - webm
+          media: videos
+        required: false
+        type: file
+      label: Video
+      name: video
+      required: false
+      type: object
+    label: Title
+    type: object
 
 

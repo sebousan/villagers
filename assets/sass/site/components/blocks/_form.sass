@@ -3,5 +3,10 @@
         @include margin-bottom($global-spacing-md)
         @include media-breakpoint-up(md)
             text-align: center
+        // The heading sits in the column of the form (hugolify-theme v2): let
+        // it overflow on tablet, where the title would wrap
+        @include media-breakpoint-only(md)
+            margin-left: -50%
+            margin-right: -50%
     .btn
         @include button-variant(transparent, $primary, $primary, $primary, $primary, $secondary)

@@ -11,16 +11,22 @@
         max-height: 100vh
         width: 100%
     .container,
-    .row
+    .editorial
         height: 100%
     .container
         max-width: none
         padding: 0
-    .row
+    .editorial .heading
+        gap: 0
+        margin-bottom: 1rem
+    .editorial
         align-items: normal
         margin: 0
         @include media-breakpoint-only(md)
             flex-direction: column-reverse
+            .heading
+                align-items: center
+                text-align: center
     .content,
     .media
         @include media-breakpoint-only(md)
@@ -62,3 +68,9 @@
     figure
         @include media-breakpoint-down(md)
             transform: none !important
+
+    // The image is cropped for desktop (params blocks.editorial.image.ratio):
+    // crop it to 375x469 on mobile, as before
+    img
+        @include media-breakpoint-down(md)
+            aspect-ratio: 375 / 469
