@@ -20,7 +20,8 @@ hero:
     webm_mobile: /assets/videos/villagers_reel_video_mobile.webm
 blocks:
   - type: editorial
-    direction: ltr
+    ui:
+      direction: ltr
     surtitle: Why we exist
     title: "a cultural bridge to connect authentically "
     text: For those who live the culture and those who aspire to join it, Villagers
@@ -43,7 +44,8 @@ blocks:
       mp4_mobile: /assets/videos/villagers_iwcfaction_mobile.mp4
       webm_mobile: /assets/videos/villagers_iwcfaction_mobile.webm
   - type: editorial
-    direction: rtl
+    ui:
+      direction: rtl
     surtitle: How we do
     title: Fluent accross all levels of the brand ecosystem
     text: From digital to retail, from brand strategy to on-field production, from
@@ -65,20 +67,22 @@ blocks:
       mp4_mobile: /assets/videos/villagers_bluemaxmedia_candidethovex_mobile.mp4
       webm_mobile: /assets/videos/villagers_bluemaxmedia_candidethovex_mobile.webm
   - type: editorial
-    direction: ltr
-    surtitle: WHO WE ARE
+    ui:
+      direction: ltr
+    surtitle: Who we are
     title: Villagers is a collective
     text: "Of marketing strategists, creatives, specialists and athletes. Led by
       Johann Bernast: 15+ years across agencies such as DDB and BETC, and brands
-      like Peugeot and Jaeger-LeCoultre. "
+      like Peugeot and Jaeger-LeCoultre."
     image:
-      src: /images/uploads/Capture d’écran 2026-09-07 à 09.09.38.png
+      src: /images/uploads/skating.png
   - type: form
     heading:
       surtitle: Contact
       title: Call or espresso
-    grid: small
-    offset: center
+    ui:
+      grid: small
+      offset: center
     name: contact
     submit: Send
     items:
