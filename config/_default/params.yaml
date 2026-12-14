@@ -43,6 +43,7 @@ admin:
   media:
     audio_folders: false
     pdf_folders: false
+    video_folders: true
 
   # Collections
   collections:
